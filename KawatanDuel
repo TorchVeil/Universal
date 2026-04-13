@@ -1,0 +1,58 @@
+-- Kawatan Duel Hub Loader GUI
+
+local url = "https://pastefy.app/E2Oi8Ck3/raw"
+
+local player = game.Players.LocalPlayer
+
+-- GUI
+local ScreenGui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+ScreenGui.Name = "KawatanLoader"
+
+local Frame = Instance.new("Frame", ScreenGui)
+Frame.Size = UDim2.new(0, 280, 0, 200)
+Frame.Position = UDim2.new(0.5, -140, 0.5, -100)
+Frame.BackgroundColor3 = Color3.fromRGB(20,20,20)
+
+local Title = Instance.new("TextLabel", Frame)
+Title.Size = UDim2.new(1,0,0,40)
+Title.Text = "🔥 Kawatan Duel Hub"
+Title.TextColor3 = Color3.fromRGB(255,140,0)
+Title.BackgroundTransparency = 1
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 18
+
+local LoadBtn = Instance.new("TextButton", Frame)
+LoadBtn.Size = UDim2.new(1,-20,0,40)
+LoadBtn.Position = UDim2.new(0,10,0,70)
+LoadBtn.Text = "EXECUTE SCRIPT"
+LoadBtn.BackgroundColor3 = Color3.fromRGB(40,40,40)
+LoadBtn.TextColor3 = Color3.new(1,1,1)
+
+local Status = Instance.new("TextLabel", Frame)
+Status.Size = UDim2.new(1,0,0,30)
+Status.Position = UDim2.new(0,0,1,-30)
+Status.Text = "Status: Waiting..."
+Status.TextColor3 = Color3.fromRGB(200,200,200)
+Status.BackgroundTransparency = 1
+
+-- Button logic
+LoadBtn.MouseButton1Click:Connect(function()
+    Status.Text = "Status: Loading..."
+
+    task.wait(1) -- fake delay for effect
+
+    local success, err = pcall(function()
+        loadstring(game:HttpGet(url))()
+    end)
+
+    if success then
+        Status.Text = "Status: Injected ✅"
+    else
+        Status.Text = "Failed ❌"
+        warn(err)
+    end
+end)
+
+-- Drag
+Frame.Active = true
+Frame.Draggable = true
